@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АВТОЦЕХ №7 — СТО полного цикла</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#0E1013;
+  --bg:#15171C;
+  --bg-alt:#1B1E24;
+  --surface:#22262D;
+  --surface-hi:#2B303A;
+  --border:#383D46;
+  --border-hi:#4A505C;
+  --text:#ECEEF1;
+  --text-dim:#A2A8B3;
+  --text-faint:#6B7280;
+  --amber:#F5B400;
+  --amber-hi:#FFCB2E;
+  --amber-dim:#8A6300;
+  --steel:#6FA0D6;
+  --green:#3ED598;
+  --red:#E5484D;
+  --radius:10px;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Manrope',sans-serif;
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Oswald',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  margin:0 0 .5em;
+  font-weight:600;
+  line-height:1.15;
+}
+p{margin:0 0 1em;color:var(--text-dim);}
+a{color:inherit;}
+.mono{font-family:'JetBrains Mono',monospace;}
+img,svg{display:block;max-width:100%;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px;}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:.75rem;
+  color:var(--amber);
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--amber);display:block;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;
+  border-radius:6px;
+  border:1px solid transparent;
+  font-family:'Oswald',sans-serif;
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  font-size:.92rem;
+  transition:transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.btn-primary{background:var(--amber);color:#1A1400;}
+.btn-primary:hover{background:var(--amber-hi);transform:translateY(-2px);}
+.btn-ghost{background:transparent;border-color:var(--border-hi);color:var(--text);}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px);}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none !important;}
+.btn-sm{padding:10px 18px;font-size:.8rem;}
+.btn-block{width:100%;}
+
+/* tread divider — subject-native texture, used sparingly between sections */
+.tread{
+  height:16px;
+  background:
+    repeating-linear-gradient(115deg, var(--border) 0 7px, transparent 7px 15px);
+  opacity:.55;
+}
+
+/* ============ ICON SPRITE ============ */
+.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+/* ============ HEADER ============ */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(21,23,28,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:.02em;text-decoration:none;color:var(--text);}
+.brand .i{width:26px;height:26px;color:var(--amber);}
+.brand-num{color:var(--amber);}
+.nav-links{display:flex;gap:32px;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  text-decoration:none;color:var(--text-dim);font-size:.92rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:.03em;font-family:'Oswald',sans-serif;
+  padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--text);border-color:var(--amber);}
+.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-phone{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--text-dim);text-decoration:none;}
+.nav-phone .i{width:16px;height:16px;color:var(--amber);}
+.status-pill{
+  display:flex;align-items:center;gap:6px;font-size:.72rem;font-family:'JetBrains Mono',monospace;
+  padding:5px 10px;border-radius:20px;border:1px solid var(--border-hi);color:var(--text-dim);
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);}
+.status-pill.open .status-dot{background:var(--green);box-shadow:0 0 6px var(--green);}
+.status-pill.closed .status-dot{background:var(--red);}
+.burger{display:none;background:none;border:none;color:var(--text);padding:6px;}
+
+@media(max-width:920px){
+  .nav-links{display:none;}
+  .nav-phone{display:none;}
+  .burger{display:block;}
+}
+
+/* mobile drawer */
+.drawer{
+  position:fixed;inset:0;background:var(--ink);z-index:200;
+  display:flex;flex-direction:column;padding:24px;
+  transform:translateX(100%);transition:transform .3s ease;
+}
+.drawer.open{transform:translateX(0);}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;}
+.drawer nav{display:flex;flex-direction:column;gap:26px;}
+.drawer a{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.4rem;text-decoration:none;color:var(--text);letter-spacing:.02em;}
+.drawer-close{background:none;border:none;color:var(--text);}
+
+/* ============ HERO ============ */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero-stripe{position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--amber) 0 26px,var(--ink) 26px 52px);}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:88px 0 70px;}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);max-width:12ch;}
+.hero h1 span{color:var(--amber);}
+.hero p.lead{font-size:1.08rem;max-width:46ch;}
+.hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:36px;margin-top:52px;flex-wrap:wrap;}
+.hero-stat b{display:block;font-family:'Oswald',sans-serif;font-size:1.8rem;color:var(--text);}
+.hero-stat span{font-size:.78rem;color:var(--text-faint);text-transform:uppercase;letter-spacing:.05em;}
+
+.gauge-wrap{display:flex;align-items:center;justify-content:center;position:relative;}
+.gauge-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 30px 24px;width:100%;max-width:400px;}
+.gauge-card .cap{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.12em;color:var(--text-faint);text-transform:uppercase;margin-bottom:6px;}
+.needle{transform-origin:100px 100px;transform:rotate(-90deg);animation:rev 1.6s cubic-bezier(.2,.9,.25,1) .2s forwards;}
+@keyframes rev{0%{transform:rotate(-90deg);}62%{transform:rotate(74deg);}100%{transform:rotate(42deg);}}
+.gauge-readout{display:flex;justify-content:space-between;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--text-dim);}
+.gauge-readout b{color:var(--amber);font-size:1rem;}
+@media(prefers-reduced-motion:reduce){.needle{animation:none;transform:rotate(42deg);}}
+
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;padding:56px 0 40px;}
+  .gauge-wrap{order:-1;}
+}
+
+/* ============ SECTION SHELL ============ */
+section{padding:88px 0;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap;}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:0;max-width:16ch;}
+.section-head p{max-width:44ch;margin:0;}
+.bg-alt{background:var(--bg-alt);}
+
+/* ============ SERVICES ============ */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.svc-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 24px;transition:border-color .2s,transform .2s;
+}
+.svc-card:hover{border-color:var(--amber-dim);transform:translateY(-4px);}
+.svc-icon{width:46px;height:46px;border-radius:8px;background:var(--surface-hi);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.svc-icon .i{color:var(--amber);width:24px;height:24px;}
+.svc-card h3{font-size:1.08rem;margin-bottom:8px;}
+.svc-card p{font-size:.92rem;margin-bottom:16px;}
+.svc-price{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text-faint);}
+.svc-price b{color:var(--text);font-size:1rem;}
+@media(max-width:920px){.services-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr;}}
+
+/* ============ PROMO / NEWS ============ */
+.promo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.promo-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;
+}
+.tag{
+  align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:.68rem;
+  letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:4px;
+}
+.tag-promo{background:rgba(245,180,0,.14);color:var(--amber);border:1px solid var(--amber-dim);}
+.tag-new{background:rgba(111,160,214,.14);color:var(--steel);border:1px solid #2E5A85;}
+.promo-card h3{font-size:1rem;margin-bottom:0;}
+.promo-card p{font-size:.88rem;margin-bottom:0;}
+.promo-foot{margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--text-faint);padding-top:10px;border-top:1px dashed var(--border);}
+@media(max-width:920px){.promo-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.promo-grid{grid-template-columns:1fr;}}
+
+/* ============ SCHEDULE TABLE ============ */
+.sched-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.sched-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.sched-row{display:flex;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.9rem;}
+.sched-row:last-child{border-bottom:none;}
+.sched-row span:first-child{color:var(--text-dim);}
+.sched-row.today{background:rgba(245,180,0,.06);}
+.sched-row.today span:first-child{color:var(--amber);}
+.info-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:16px;}
+.info-line{display:flex;gap:14px;align-items:flex-start;}
+.info-line .i{color:var(--amber);margin-top:2px;}
+.info-line b{display:block;font-size:.95rem;}
+.info-line span{color:var(--text-dim);font-size:.88rem;}
+@media(max-width:820px){.sched-wrap{grid-template-columns:1fr;}}
+
+/* ============ BOOKING ============ */
+.book-shell{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;}
+.stepper{display:flex;align-items:center;margin-bottom:44px;}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;flex:1;}
+.step-dot{
+  width:34px;height:34px;border-radius:50%;border:2px solid var(--border-hi);
+  display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;
+  font-size:.85rem;color:var(--text-faint);background:var(--bg-alt);z-index:2;transition:all .25s;
+}
+.step-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-faint);font-family:'JetBrains Mono',monospace;}
+.step-line{position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);height:2px;background:var(--border-hi);z-index:1;}
+.step:last-child .step-line{display:none;}
+.step.active .step-dot{border-color:var(--amber);color:var(--amber);background:rgba(245,180,0,.08);}
+.step.done .step-dot{border-color:var(--amber);background:var(--amber);color:#1A1400;}
+.step.done .step-line{background:var(--amber);}
+.step.active .step-label{color:var(--text);}
+
+.book-panel{display:none;}
+.book-panel.active{display:block;animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.pick-card{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:16px;
+  text-align:left;color:var(--text);display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s;
+}
+.pick-card:hover{border-color:var(--border-hi);}
+.pick-card b{font-family:'Oswald',sans-serif;font-size:.92rem;text-transform:uppercase;}
+.pick-card span{font-size:.78rem;color:var(--text-faint);font-family:'JetBrains Mono',monospace;}
+.pick-card.selected{border-color:var(--amber);background:rgba(245,180,0,.08);}
+@media(max-width:700px){.pick-grid{grid-template-columns:1fr 1fr;}}
+
+.date-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:26px;}
+.date-chip{
+  flex:none;min-width:76px;background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;
+  padding:12px 8px;text-align:center;color:var(--text-dim);
+}
+.date-chip b{display:block;font-family:'Oswald',sans-serif;font-size:1.15rem;color:var(--text);}
+.date-chip span{font-size:.7rem;text-transform:uppercase;font-family:'JetBrains Mono',monospace;}
+.date-chip.selected{border-color:var(--amber);background:rgba(245,180,0,.08);}
+
+.slot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;}
+.slot{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:12px 6px;
+  font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text-dim);text-align:center;
+  display:flex;flex-direction:column;gap:4px;
+}
+.slot::before{content:"свободно";font-size:.62rem;text-transform:uppercase;color:var(--green);letter-spacing:.05em;}
+.slot.busy{opacity:.4;color:var(--text-faint);cursor:not-allowed;}
+.slot.busy::before{content:"занято";color:var(--red);}
+.slot.selected{border-color:var(--amber);background:rgba(245,180,0,.1);color:var(--text);}
+.slot.selected::before{content:"выбрано";color:var(--amber);}
+@media(max-width:700px){.slot-grid{grid-template-columns:repeat(3,1fr);}}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-faint);font-family:'JetBrains Mono',monospace;}
+.field input,.field textarea{
+  background:var(--bg-alt);border:1px solid var(--border);border-radius:8px;padding:13px 14px;
+  color:var(--text);font-family:'Manrope',sans-serif;font-size:.95rem;
+}
+.field input:focus,.field textarea:focus{border-color:var(--amber);outline:none;}
+.field textarea{resize:vertical;min-height:80px;}
+
+.book-nav{display:flex;justify-content:space-between;margin-top:32px;gap:12px;flex-wrap:wrap;}
+.selection-summary{
+  margin-top:24px;padding:14px 18px;border:1px dashed var(--border-hi);border-radius:8px;
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--text-dim);display:none;
+}
+.selection-summary.show{display:block;}
+.selection-summary b{color:var(--amber);}
+
+.ticket{text-align:center;padding:20px 0;}
+.ticket-icon{width:64px;height:64px;border-radius:50%;background:rgba(62,213,152,.12);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;}
+.ticket-icon .i{color:var(--green);width:30px;height:30px;}
+.ticket-code{font-family:'JetBrains Mono',monospace;font-size:1.6rem;letter-spacing:.08em;color:var(--amber);margin:10px 0 26px;}
+.ticket-details{background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;padding:20px 24px;text-align:left;max-width:420px;margin:0 auto 26px;font-size:.92rem;}
+.ticket-details div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
+.ticket-details div:last-child{border-bottom:none;}
+.ticket-details span:first-child{color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:.78rem;text-transform:uppercase;}
+
+/* ============ CONTACTS / FOOTER ============ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.map-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  min-height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--text-faint);
+  background-image:
+    linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:28px 28px;background-color:var(--bg-alt);
+}
+.map-box .i{width:34px;height:34px;color:var(--amber);}
+.map-box b{color:var(--text);font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:.95rem;}
+
+footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--ink);}
+.foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:30px;}
+.foot-brand{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-weight:700;}
+.foot-brand .i{color:var(--amber);width:22px;height:22px;}
+.foot-links{display:flex;gap:26px;list-style:none;padding:0;margin:0;flex-wrap:wrap;}
+.foot-links a{text-decoration:none;color:var(--text-dim);font-size:.88rem;}
+.foot-links a:hover{color:var(--amber);}
+.foot-bottom{border-top:1px solid var(--border);padding-top:20px;font-size:.78rem;color:var(--text-faint);font-family:'JetBrains Mono',monospace;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+@media(max-width:820px){
+  .contact-grid{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .pick-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:560px){
+  .book-shell{padding:24px 18px;}
+  .step-label{display:none;}
+  section{padding:64px 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- ICON SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z"/></symbol>
+<symbol id="ic-gauge" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9c0 2.5 1 4.7 2.6 6.3M12 3a9 9 0 0 1 9 9c0 2.5-1 4.7-2.6 6.3"/><path d="M12 12l4-3"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></symbol>
+<symbol id="ic-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
+<symbol id="ic-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
+<symbol id="ic-spray" viewBox="0 0 24 24"><path d="M9 3h4v3H9zM9 6h4l2 4v11H7V10z"/><path d="M3 9h2M3 13h2M3 17h2"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><path d="M4 4h4l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2C9.5 22 2 14.5 2 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="ic-mail" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="ic-car" viewBox="0 0 24 24"><path d="M3 13l2-6h14l2 6v5h-2a2 2 0 1 1-4 0H9a2 2 0 1 1-4 0H3z"/><path d="M5 13h14"/></symbol>
+</defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><svg class="i"><use href="#ic-wrench"/></svg>АВТОЦЕХ&nbsp;<span class="brand-num">№7</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Услуги</a></li>
+      <li><a href="#promo">Акции</a></li>
+      <li><a href="#schedule">График</a></li>
+      <li><a href="#booking">Запись</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">…</span></span>
+      <a href="tel:+380441234567" class="nav-phone"><svg class="i"><use href="#ic-phone"/></svg>+380&nbsp;44&nbsp;123-45-67</a>
+      <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню"><svg class="i"><use href="#ic-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- mobile drawer -->
+<div class="drawer" id="drawer">
+  <div class="drawer-top">
+    <a href="#top" class="brand"><svg class="i"><use href="#ic-wrench"/></svg>АВТОЦЕХ №7</a>
+    <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню"><svg class="i"><use href="#ic-x"/></svg></button>
+  </div>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#promo">Акции</a>
+    <a href="#schedule">График</a>
+    <a href="#booking">Запись</a>
+    <a href="#contacts">Контакты</a>
+    <a href="tel:+380441234567" class="mono" style="font-size:1rem;color:var(--amber);">+380 44 123-45-67</a>
+  </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<div id="top"></div>
+<section class="hero" style="padding:0;">
+  <div class="hero-stripe"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">СТО полного цикла · бокс №7</div>
+      <h1>Чиним честно.<br>Диагностируем <span>точно</span>.</h1>
+      <p class="lead">Компьютерная диагностика, плановое ТО, ходовая, электрика и кузовной ремонт — с прозрачной сметой до начала работ и записью на удобное время онлайн.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-primary">Записаться на сервис</a>
+        <a href="#services" class="btn btn-ghost">Все услуги</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>14&nbsp;лет</b><span>на рынке</span></div>
+        <div class="hero-stat"><b>6&nbsp;200+</b><span>авто обслужено</span></div>
+        <div class="hero-stat"><b>90&nbsp;мин</b><span>средняя диагностика</span></div>
+        <div class="hero-stat"><b>12&nbsp;мес</b><span>гарантия на работы</span></div>
+      </div>
+    </div>
+    <div class="gauge-wrap">
+      <div class="gauge-card">
+        <div class="cap">Загрузка сервиса сегодня</div>
+        <svg viewBox="0 0 200 130" style="width:100%">
+          <path d="M20 100 A80 80 0 0 1 68 27" stroke="var(--green)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M68 27 A80 80 0 0 1 132 27" stroke="var(--amber)" stroke-width="10" fill="none"/>
+          <path d="M132 27 A80 80 0 0 1 180 100" stroke="var(--red)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <g class="needle">
+            <line x1="100" y1="100" x2="100" y2="34" stroke="var(--text)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <circle cx="100" cy="100" r="7" fill="var(--text)"/>
+        </svg>
+        <div class="gauge-readout">
+          <span>Свободно бокс&nbsp;<b>2</b> из 5</span>
+          <span>Загрузка&nbsp;<b>68%</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tread"></div>
+
+<!-- ============ SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Что мы делаем</h2>
+      <p>Шесть направлений сервиса — от компьютерной диагностики до кузовного ремонта. Цена «от» фиксируется после диагностики.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon"><svg class="i"><use href="#ic-gauge"/></svg></div>
+        <h3>Диагностика</h3>
+        <p>Компьютерная диагностика двигателя, электроники и ошибок ЭБУ на актуальном оборудовании.</p>
+        <div class="svc-price">от <b>350&nbsp;₴</b></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg class="i"><use href="#ic-drop"/></svg></div>
+        <h3>ТО и замена масла</h3>
+        <p>Плановое техобслуживание, замена масла, фильтров и расходников по регламенту.</p>
+        <div class="svc-price">от <b>900&nbsp;₴</b></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg class="i"><use href="#ic-tire"/></svg></div>
+        <h3>Шиномонтаж</h3>
+        <p>Сезонная переобувка, балансировка и хранение резины на складе сервиса.</p>
+        <div class="svc-price">от <b>600&nbsp;₴</b></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg class="i"><use href="#ic-wrench"/></svg></div>
+        <h3>Ремонт ходовой</h3>
+        <p>Подвеска, тормозная система, рулевое управление — от диагностики стука до замены узлов.</p>
+        <div class="svc-price">от <b>1&nbsp;200&nbsp;₴</b></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg class="i"><use href="#ic-bolt"/></svg></div>
+        <h3>Автоэлектрика</h3>
+        <p>Проводка, генератор, стартер, аккумулятор и диагностика бортовой сети.</p>
+        <div class="svc-price">от <b>500&nbsp;₴</b></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg class="i"><use href="#ic-spray"/></svg></div>
+        <h3>Кузовные работы</h3>
+        <p>Рихтовка, локальная и полная покраска, полировка и защита кузова.</p>
+        <div class="svc-price">от <b>2&nbsp;000&nbsp;₴</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMO / NEWS ============ -->
+<section id="promo" class="bg-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Акции и новости</h2>
+      <p>Следим за ценами и оборудованием, чтобы вам не пришлось. Актуальные предложения — здесь.</p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-card">
+        <span class="tag tag-promo">Акция</span>
+        <h3>Замена масла −20%</h3>
+        <p>При комплексной замене масла и фильтра скидка на работу и расходники.</p>
+        <div class="promo-foot">Действует до 31.07.2026</div>
+      </div>
+      <div class="promo-card">
+        <span class="tag tag-promo">Акция</span>
+        <h3>Диагностика в подарок</h3>
+        <p>Бесплатная компьютерная диагностика при заказе ремонта от 2 000 ₴.</p>
+        <div class="promo-foot">Постоянное предложение</div>
+      </div>
+      <div class="promo-card">
+        <span class="tag tag-new">Новинка</span>
+        <h3>3D стенд развал-схождения</h3>
+        <p>Установили новый стенд — точность настройки геометрии подвески выросла.</p>
+        <div class="promo-foot">С 1 июля 2026</div>
+      </div>
+      <div class="promo-card">
+        <span class="tag tag-new">Новинка</span>
+        <h3>Принимаем электромобили</h3>
+        <p>Добавили диагностику высоковольтных систем и тормозов для EV.</p>
+        <div class="promo-foot">С 1 июля 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCHEDULE ============ -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>График работы</h2>
+      <p>Актуальный режим работы сервиса и что взять с собой на визит.</p>
+    </div>
+    <div class="sched-wrap">
+      <div class="sched-table" id="schedTable">
+        <div class="sched-row" data-day="1"><span>Понедельник</span><span>09:00–19:00</span></div>
+        <div class="sched-row" data-day="2"><span>Вторник</span><span>09:00–19:00</span></div>
+        <div class="sched-row" data-day="3"><span>Среда</span><span>09:00–19:00</span></div>
+        <div class="sched-row" data-day="4"><span>Четверг</span><span>09:00–19:00</span></div>
+        <div class="sched-row" data-day="5"><span>Пятница</span><span>09:00–19:00</span></div>
+        <div class="sched-row" data-day="6"><span>Суббота</span><span>09:00–15:00</span></div>
+        <div class="sched-row" data-day="0"><span>Воскресенье</span><span>выходной</span></div>
+      </div>
+      <div class="info-box">
+        <div class="info-line"><svg class="i"><use href="#ic-clock"/></svg><div><b>Приём последнего авто</b><span>за час до закрытия — на диагностику успеваем без спешки</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-car"/></svg><div><b>Что взять на визит</b><span>техпаспорт, при гарантии — сервисную книжку</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-pin"/></svg><div><b>Где искать</b><span>заезд со двора, парковка для клиентов у ворот бокса №7</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tread"></div>
+
+<!-- ============ BOOKING ============ -->
+<section id="booking" class="bg-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Запись на сервис</h2>
+      <p>Три шага: услуга → дата и время → контакты. Слоты обновляются в реальном времени.</p>
+    </div>
+
+    <div class="book-shell">
+      <div class="stepper">
+        <div class="step active" data-step="1">
+          <div class="step-dot">1</div><div class="step-label">Услуга</div><div class="step-line"></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-dot">2</div><div class="step-label">Дата и время</div><div class="step-line"></div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-dot">3</div><div class="step-label">Контакты</div><div class="step-line"></div>
+        </div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="book-panel active" data-panel="1">
+        <div class="pick-grid" id="serviceGrid"></div>
+        <div class="book-nav">
+          <span></span>
+          <button class="btn btn-primary" id="toStep2" disabled>Далее</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="book-panel" data-panel="2">
+        <div class="date-row" id="dateRow"></div>
+        <div class="slot-grid" id="slotGrid"></div>
+        <div class="book-nav">
+          <button class="btn btn-ghost" data-back="1">Назад</button>
+          <button class="btn btn-primary" id="toStep3" disabled>Далее</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="book-panel" data-panel="3">
+        <div class="form-grid">
+          <div class="field"><label for="fName">Имя</label><input id="fName" type="text" placeholder="Как к вам обращаться" required></div>
+          <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" placeholder="+380 __ ___-__-__" required></div>
+          <div class="field"><label for="fCar">Марка и модель авто</label><input id="fCar" type="text" placeholder="Например, Volkswagen Golf" required></div>
+          <div class="field"><label for="fYear">Год выпуска</label><input id="fYear" type="text" placeholder="Например, 2016"></div>
+          <div class="field full"><label for="fComment">Комментарий (необязательно)</label><textarea id="fComment" placeholder="Опишите проблему или пожелания"></textarea></div>
+        </div>
+        <div class="selection-summary" id="selSummary"></div>
+        <div class="book-nav">
+          <button class="btn btn-ghost" data-back="2">Назад</button>
+          <button class="btn btn-primary" id="submitBooking" disabled>Подтвердить запись</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 — CONFIRMATION -->
+      <div class="book-panel" data-panel="4">
+        <div class="ticket">
+          <div class="ticket-icon"><svg class="i"><use href="#ic-check"/></svg></div>
+          <h3 style="margin-bottom:4px;">Запись подтверждена</h3>
+          <p>Номер вашей записи — сохраните его, он понадобится при визите</p>
+          <div class="ticket-code mono" id="ticketCode">AC7-000000-0000</div>
+          <div class="ticket-details" id="ticketDetails"></div>
+          <p id="syncStatus" class="mono" style="font-size:.78rem;color:var(--text-faint);margin-bottom:22px;"></p>
+          <button class="btn btn-ghost" id="newBooking">Создать новую запись</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section id="contacts">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Контакты</h2>
+      <p>Заезжайте, звоните или пишите — ответим в рабочее время.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="info-box">
+        <div class="info-line"><svg class="i"><use href="#ic-pin"/></svg><div><b>Адрес</b><span>г. Киев, ул. Промышленная, 12</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-phone"/></svg><div><b>Телефон</b><span>+380 44 123-45-67</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-mail"/></svg><div><b>Почта</b><span>info@avtotsekh7.ua</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-clock"/></svg><div><b>Сегодня</b><span id="contactsToday">—</span></div></div>
+      </div>
+      <div class="map-box">
+        <svg class="i"><use href="#ic-pin"/></svg>
+        <b>ул. Промышленная, 12</b>
+        <span style="font-size:.8rem;">карта подключается интеграцией</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand"><svg class="i"><use href="#ic-wrench"/></svg>АВТОЦЕХ №7</div>
+      <ul class="foot-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#promo">Акции</a></li>
+        <li><a href="#schedule">График</a></li>
+        <li><a href="#booking">Запись</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 АВТОЦЕХ №7. Демонстрационный сайт.</span>
+      <span>Бокс №7, г. Киев</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* ==========================================================
+     ПОДКЛЮЧЕНИЕ К GOOGLE ТАБЛИЦЕ
+     Вставьте сюда URL вашего Google Apps Script веб-приложения
+     (инструкция — в сопроводительном сообщении).
+     Пока строка пустая — заявки сохраняются только в этой
+     вкладке браузера и никуда не отправляются.
+  ========================================================== */
+  var GOOGLE_SCRIPT_URL = '';
+
+  function sendToSheet(payload){
+    if(!GOOGLE_SCRIPT_URL) return Promise.resolve({ok:false,reason:'not-configured'});
+    return fetch(GOOGLE_SCRIPT_URL,{
+      method:'POST',
+      // text/plain избегает preflight-запроса, Apps Script разбирает JSON вручную
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify(payload)
+    }).then(function(){return {ok:true};})
+      .catch(function(err){console.error('Sheet sync error:',err);return {ok:false,reason:'network'};});
+  }
+
+  /* ---------- mobile drawer ---------- */
+  var burger=document.getElementById('burgerBtn'),
+      drawer=document.getElementById('drawer'),
+      drawerClose=document.getElementById('drawerClose');
+  burger.addEventListener('click',function(){drawer.classList.add('open');});
+  drawerClose.addEventListener('click',function(){drawer.classList.remove('open');});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){drawer.classList.remove('open');});});
+
+  /* ---------- open/closed status + schedule highlight ---------- */
+  var HOURS={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,15],0:null};
+  var DAY_NAMES=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
+  function updateStatus(){
+    var now=new Date(), day=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+    var range=HOURS[day];
+    var open = range && h>=range[0] && h<range[1];
+    var pill=document.getElementById('statusPill'), text=document.getElementById('statusText');
+    pill.classList.toggle('open',open);
+    pill.classList.toggle('closed',!open);
+    if(open){
+      text.textContent='Открыто до '+range[1]+':00';
+    } else if(range){
+      text.textContent = h<range[0] ? ('Откроется в '+range[0]+':00') : 'Закрыто';
+    } else {
+      text.textContent='Сегодня выходной';
+    }
+    document.getElementById('contactsToday').textContent = DAY_NAMES[day] + (range ? (', '+range[0]+':00–'+range[1]+':00') : ', выходной');
+    document.querySelectorAll('.sched-row').forEach(function(row){
+      row.classList.toggle('today', parseInt(row.dataset.day,10)===day);
+    });
+  }
+  updateStatus();
+
+  /* ---------- booking data ---------- */
+  var SERVICES=[
+    {id:'diag',name:'Диагностика',price:'от 350 ₴',dur:'~60 мин'},
+    {id:'oil',name:'ТО и замена масла',price:'от 900 ₴',dur:'~45 мин'},
+    {id:'tires',name:'Шиномонтаж',price:'от 600 ₴',dur:'~40 мин'},
+    {id:'chassis',name:'Ремонт ходовой',price:'от 1200 ₴',dur:'~2-4 ч'},
+    {id:'electric',name:'Автоэлектрика',price:'от 500 ₴',dur:'~1-2 ч'},
+    {id:'body',name:'Кузовные работы',price:'от 2000 ₴',dur:'по оценке'}
+  ];
+
+  var state={service:null,dateIndex:0,dateLabel:null,time:null};
+  var busyMap={}; // dateISO -> Set of busy times, filled deterministically + mutated on booking
+
+  function seedRandom(str){
+    var h=0;
+    for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}
+    return function(){ h=(h*1103515245+12345)>>>0; return (h>>>8)/0x1000000; };
+  }
+  var TIMES=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00'];
+  function getBusyForDate(iso){
+    if(!busyMap[iso]){
+      var rnd=seedRandom(iso), set=new Set();
+      TIMES.forEach(function(t){ if(rnd()<0.38) set.add(t); });
+      busyMap[iso]=set;
+    }
+    return busyMap[iso];
+  }
+
+  /* ---------- render service picker ---------- */
+  var serviceGrid=document.getElementById('serviceGrid');
+  SERVICES.forEach(function(s){
+    var card=document.createElement('button');
+    card.className='pick-card';
+    card.type='button';
+    card.innerHTML='<b>'+s.name+'</b><span>'+s.price+' · '+s.dur+'</span>';
+    card.addEventListener('click',function(){
+      serviceGrid.querySelectorAll('.pick-card').forEach(function(c){c.classList.remove('selected');});
+      card.classList.add('selected');
+      state.service=s;
+      document.getElementById('toStep2').disabled=false;
+    });
+    serviceGrid.appendChild(card);
+  });
+
+  /* ---------- render date chips ---------- */
+  var dateRow=document.getElementById('dateRow');
+  var DOW=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+  var dates=[];
+  for(var i=0;i<7;i++){
+    var d=new Date(); d.setDate(d.getDate()+i);
+    dates.push(d);
+  }
+  dates.forEach(function(d,idx){
+    var iso=d.toISOString().slice(0,10);
+    var chip=document.createElement('button');
+    chip.className='date-chip'; chip.type='button';
+    chip.innerHTML='<b>'+d.getDate()+'</b><span>'+DOW[d.getDay()]+'</span>';
+    chip.addEventListener('click',function(){
+      dateRow.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('selected');});
+      chip.classList.add('selected');
+      state.dateIndex=idx;
+      state.dateLabel=d.getDate()+' '+['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'][d.getMonth()];
+      state.time=null;
+      document.getElementById('toStep3').disabled=true;
+      renderSlots(iso);
+    });
+    dateRow.appendChild(chip);
+    if(idx===0) chip.click();
+  });
+
+  /* ---------- render time slots ---------- */
+  var slotGrid=document.getElementById('slotGrid');
+  function renderSlots(iso){
+    slotGrid.innerHTML='';
+    var busy=getBusyForDate(iso);
+    TIMES.forEach(function(t){
+      var slot=document.createElement('button');
+      slot.type='button';
+      slot.className='slot'+(busy.has(t)?' busy':'');
+      slot.textContent=t;
+      if(!busy.has(t)){
+        slot.addEventListener('click',function(){
+          slotGrid.querySelectorAll('.slot').forEach(function(s){s.classList.remove('selected');});
+          slot.classList.add('selected');
+          state.time=t;
+          document.getElementById('toStep3').disabled=false;
+        });
+      }
+      slotGrid.appendChild(slot);
+    });
+  }
+
+  /* ---------- stepper navigation ---------- */
+  function goToStep(n){
+    document.querySelectorAll('.step').forEach(function(s){
+      var num=parseInt(s.dataset.step,10);
+      s.classList.toggle('active',num===n);
+      s.classList.toggle('done',num<n);
+    });
+    document.querySelectorAll('.book-panel').forEach(function(p){
+      p.classList.toggle('active',parseInt(p.dataset.panel,10)===n);
+    });
+    if(n===3) updateSummary();
+    document.querySelector('.book-shell').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.getElementById('toStep2').addEventListener('click',function(){goToStep(2);});
+  document.getElementById('toStep3').addEventListener('click',function(){goToStep(3);});
+  document.querySelectorAll('[data-back]').forEach(function(btn){
+    btn.addEventListener('click',function(){goToStep(parseInt(btn.dataset.back,10));});
+  });
+
+  function updateSummary(){
+    var box=document.getElementById('selSummary');
+    box.classList.add('show');
+    box.innerHTML='Услуга: <b>'+state.service.name+'</b> · Дата: <b>'+state.dateLabel+'</b> · Время: <b>'+state.time+'</b>';
+  }
+
+  /* ---------- contact form validation ---------- */
+  var fName=document.getElementById('fName'),
+      fPhone=document.getElementById('fPhone'),
+      fCar=document.getElementById('fCar'),
+      submitBtn=document.getElementById('submitBooking');
+  function validateForm(){
+    submitBtn.disabled = !(fName.value.trim().length>1 && fPhone.value.trim().length>=7 && fCar.value.trim().length>1);
+  }
+  [fName,fPhone,fCar].forEach(function(el){el.addEventListener('input',validateForm);});
+
+  /* ---------- submit booking ---------- */
+  submitBtn.addEventListener('click',function(){
+    var iso=dates[state.dateIndex].toISOString().slice(0,10);
+    getBusyForDate(iso).add(state.time); // occupy this slot for the session
+    var code='AC7-'+iso.replace(/-/g,'').slice(2)+'-'+Math.random().toString(16).slice(2,6).toUpperCase();
+    document.getElementById('ticketCode').textContent=code;
+    document.getElementById('ticketDetails').innerHTML=
+      '<div><span>Услуга</span><span>'+state.service.name+'</span></div>'+
+      '<div><span>Дата</span><span>'+state.dateLabel+'</span></div>'+
+      '<div><span>Время</span><span>'+state.time+'</span></div>'+
+      '<div><span>Клиент</span><span>'+fName.value.trim()+'</span></div>'+
+      '<div><span>Телефон</span><span>'+fPhone.value.trim()+'</span></div>'+
+      '<div><span>Авто</span><span>'+fCar.value.trim()+'</span></div>';
+
+    var syncEl=document.getElementById('syncStatus');
+    syncEl.textContent='Отправка в таблицу…';
+    sendToSheet({
+      code:code,
+      service:state.service.name,
+      date:state.dateLabel,
+      time:state.time,
+      name:fName.value.trim(),
+      phone:fPhone.value.trim(),
+      car:fCar.value.trim(),
+      year:document.getElementById('fYear').value.trim(),
+      comment:document.getElementById('fComment').value.trim(),
+      createdAt:new Date().toISOString()
+    }).then(function(res){
+      syncEl.textContent = res.ok
+        ? 'Заявка сохранена в таблице сервиса.'
+        : 'Заявка сформирована локально (таблица пока не подключена).';
+    });
+
+    goToStep(4);
+  });
+
+  document.getElementById('newBooking').addEventListener('click',function(){
+    state={service:null,dateIndex:0,dateLabel:null,time:null};
+    serviceGrid.querySelectorAll('.pick-card').forEach(function(c){c.classList.remove('selected');});
+    document.getElementById('toStep2').disabled=true;
+    document.getElementById('toStep3').disabled=true;
+    submitBtn.disabled=true;
+    fName.value=''; fPhone.value=''; fCar.value=''; document.getElementById('fYear').value=''; document.getElementById('fComment').value='';
+    document.getElementById('selSummary').classList.remove('show');
+    goToStep(1);
+    dateRow.querySelector('.date-chip').click();
+  });
+})();
+</script>
+</body>
+</html>
