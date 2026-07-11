@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>АВТОЦЕХ №7 — СТО полного цикла</title>
+<title data-i18n="meta.title">АВТОЦЕХ №7 — СТО повного циклу</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -87,16 +87,25 @@ button{font-family:inherit;cursor:pointer;}
 .btn-sm{padding:10px 18px;font-size:.8rem;}
 .btn-block{width:100%;}
 
-/* tread divider — subject-native texture, used sparingly between sections */
+/* tread divider */
 .tread{
   height:16px;
-  background:
-    repeating-linear-gradient(115deg, var(--border) 0 7px, transparent 7px 15px);
+  background:repeating-linear-gradient(115deg, var(--border) 0 7px, transparent 7px 15px);
   opacity:.55;
 }
 
 /* ============ ICON SPRITE ============ */
 .i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+/* ============ LANG SWITCH ============ */
+.lang-switch{display:flex;border:1px solid var(--border-hi);border-radius:20px;overflow:hidden;}
+.lang-switch button{
+  background:none;border:none;color:var(--text-faint);padding:6px 12px;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em;
+  text-transform:uppercase;transition:background .2s,color .2s;
+}
+.lang-switch button.active{background:var(--amber);color:#1A1400;}
+.lang-switch button:not(.active):hover{color:var(--text);}
 
 /* ============ HEADER ============ */
 header{
@@ -116,7 +125,7 @@ header{
   padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
 }
 .nav-links a:hover{color:var(--text);border-color:var(--amber);}
-.nav-right{display:flex;align-items:center;gap:20px;}
+.nav-right{display:flex;align-items:center;gap:18px;}
 .nav-phone{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--text-dim);text-decoration:none;}
 .nav-phone .i{width:16px;height:16px;color:var(--amber);}
 .status-pill{
@@ -128,7 +137,7 @@ header{
 .status-pill.closed .status-dot{background:var(--red);}
 .burger{display:none;background:none;border:none;color:var(--text);padding:6px;}
 
-@media(max-width:920px){
+@media(max-width:980px){
   .nav-links{display:none;}
   .nav-phone{display:none;}
   .burger{display:block;}
@@ -145,12 +154,13 @@ header{
 .drawer nav{display:flex;flex-direction:column;gap:26px;}
 .drawer a{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:1.4rem;text-decoration:none;color:var(--text);letter-spacing:.02em;}
 .drawer-close{background:none;border:none;color:var(--text);}
+.drawer .lang-switch{align-self:flex-start;margin-bottom:30px;}
 
 /* ============ HERO ============ */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border);}
 .hero-stripe{position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--amber) 0 26px,var(--ink) 26px 52px);}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:88px 0 70px;}
-.hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);max-width:12ch;}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);max-width:14ch;}
 .hero h1 span{color:var(--amber);}
 .hero p.lead{font-size:1.08rem;max-width:46ch;}
 .hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
@@ -175,7 +185,7 @@ header{
 /* ============ SECTION SHELL ============ */
 section{padding:88px 0;}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px;flex-wrap:wrap;}
-.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:0;max-width:16ch;}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:0;max-width:18ch;}
 .section-head p{max-width:44ch;margin:0;}
 .bg-alt{background:var(--bg-alt);}
 
@@ -275,11 +285,11 @@ section{padding:88px 0;}
   font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--text-dim);text-align:center;
   display:flex;flex-direction:column;gap:4px;
 }
-.slot::before{content:"свободно";font-size:.62rem;text-transform:uppercase;color:var(--green);letter-spacing:.05em;}
+.slot .slot-tag{font-size:.62rem;text-transform:uppercase;color:var(--green);letter-spacing:.05em;}
 .slot.busy{opacity:.4;color:var(--text-faint);cursor:not-allowed;}
-.slot.busy::before{content:"занято";color:var(--red);}
+.slot.busy .slot-tag{color:var(--red);}
 .slot.selected{border-color:var(--amber);background:rgba(245,180,0,.1);color:var(--text);}
-.slot.selected::before{content:"выбрано";color:var(--amber);}
+.slot.selected .slot-tag{color:var(--amber);}
 @media(max-width:700px){.slot-grid{grid-template-columns:repeat(3,1fr);}}
 
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
@@ -371,17 +381,21 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
   <div class="wrap nav">
     <a href="#top" class="brand"><svg class="i"><use href="#ic-wrench"/></svg>АВТОЦЕХ&nbsp;<span class="brand-num">№7</span></a>
     <ul class="nav-links">
-      <li><a href="#services">Услуги</a></li>
-      <li><a href="#promo">Акции</a></li>
-      <li><a href="#schedule">График</a></li>
-      <li><a href="#booking">Запись</a></li>
-      <li><a href="#contacts">Контакты</a></li>
+      <li><a href="#services" data-i18n="nav.services">Послуги</a></li>
+      <li><a href="#promo" data-i18n="nav.promo">Акції</a></li>
+      <li><a href="#schedule" data-i18n="nav.schedule">Графік</a></li>
+      <li><a href="#booking" data-i18n="nav.booking">Запис</a></li>
+      <li><a href="#contacts" data-i18n="nav.contacts">Контакти</a></li>
     </ul>
     <div class="nav-right">
       <span class="status-pill" id="statusPill"><span class="status-dot"></span><span id="statusText">…</span></span>
       <a href="tel:+380441234567" class="nav-phone"><svg class="i"><use href="#ic-phone"/></svg>+380&nbsp;44&nbsp;123-45-67</a>
-      <a href="#booking" class="btn btn-primary btn-sm">Записаться</a>
-      <button class="burger" id="burgerBtn" aria-label="Открыть меню"><svg class="i"><use href="#ic-menu"/></svg></button>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" data-lang="uk">UA</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <a href="#booking" class="btn btn-primary btn-sm" data-i18n="nav.cta">Записатися</a>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><svg class="i"><use href="#ic-menu"/></svg></button>
     </div>
   </div>
 </header>
@@ -390,14 +404,18 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <div class="drawer" id="drawer">
   <div class="drawer-top">
     <a href="#top" class="brand"><svg class="i"><use href="#ic-wrench"/></svg>АВТОЦЕХ №7</a>
-    <button class="drawer-close" id="drawerClose" aria-label="Закрыть меню"><svg class="i"><use href="#ic-x"/></svg></button>
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu"><svg class="i"><use href="#ic-x"/></svg></button>
+  </div>
+  <div class="lang-switch" id="langSwitchDrawer">
+    <button type="button" data-lang="uk">UA</button>
+    <button type="button" data-lang="en">EN</button>
   </div>
   <nav>
-    <a href="#services">Услуги</a>
-    <a href="#promo">Акции</a>
-    <a href="#schedule">График</a>
-    <a href="#booking">Запись</a>
-    <a href="#contacts">Контакты</a>
+    <a href="#services" data-i18n="nav.services">Послуги</a>
+    <a href="#promo" data-i18n="nav.promo">Акції</a>
+    <a href="#schedule" data-i18n="nav.schedule">Графік</a>
+    <a href="#booking" data-i18n="nav.booking">Запис</a>
+    <a href="#contacts" data-i18n="nav.contacts">Контакти</a>
     <a href="tel:+380441234567" class="mono" style="font-size:1rem;color:var(--amber);">+380 44 123-45-67</a>
   </nav>
 </div>
@@ -408,23 +426,23 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
   <div class="hero-stripe"></div>
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">СТО полного цикла · бокс №7</div>
-      <h1>Чиним честно.<br>Диагностируем <span>точно</span>.</h1>
-      <p class="lead">Компьютерная диагностика, плановое ТО, ходовая, электрика и кузовной ремонт — с прозрачной сметой до начала работ и записью на удобное время онлайн.</p>
+      <div class="eyebrow" data-i18n="hero.eyebrow">СТО повного циклу · бокс №7</div>
+      <h1 data-i18n-html="hero.h1">Ремонтуємо чесно.<br>Діагностуємо <span>точно</span>.</h1>
+      <p class="lead" data-i18n="hero.lead">Комп'ютерна діагностика, планове ТО, ходова, електрика та кузовний ремонт — з прозорим кошторисом до початку робіт і онлайн-записом на зручний час.</p>
       <div class="hero-ctas">
-        <a href="#booking" class="btn btn-primary">Записаться на сервис</a>
-        <a href="#services" class="btn btn-ghost">Все услуги</a>
+        <a href="#booking" class="btn btn-primary" data-i18n="hero.cta1">Записатися на сервіс</a>
+        <a href="#services" class="btn btn-ghost" data-i18n="hero.cta2">Усі послуги</a>
       </div>
       <div class="hero-stats">
-        <div class="hero-stat"><b>14&nbsp;лет</b><span>на рынке</span></div>
-        <div class="hero-stat"><b>6&nbsp;200+</b><span>авто обслужено</span></div>
-        <div class="hero-stat"><b>90&nbsp;мин</b><span>средняя диагностика</span></div>
-        <div class="hero-stat"><b>12&nbsp;мес</b><span>гарантия на работы</span></div>
+        <div class="hero-stat"><b data-i18n="hero.stat1n">14 років</b><span data-i18n="hero.stat1l">на ринку</span></div>
+        <div class="hero-stat"><b data-i18n="hero.stat2n">6 200+</b><span data-i18n="hero.stat2l">авто обслуговано</span></div>
+        <div class="hero-stat"><b data-i18n="hero.stat3n">90 хв</b><span data-i18n="hero.stat3l">середня діагностика</span></div>
+        <div class="hero-stat"><b data-i18n="hero.stat4n">12 міс</b><span data-i18n="hero.stat4l">гарантія на роботи</span></div>
       </div>
     </div>
     <div class="gauge-wrap">
       <div class="gauge-card">
-        <div class="cap">Загрузка сервиса сегодня</div>
+        <div class="cap" data-i18n="gauge.cap">Завантаження сервісу сьогодні</div>
         <svg viewBox="0 0 200 130" style="width:100%">
           <path d="M20 100 A80 80 0 0 1 68 27" stroke="var(--green)" stroke-width="10" fill="none" stroke-linecap="round"/>
           <path d="M68 27 A80 80 0 0 1 132 27" stroke="var(--amber)" stroke-width="10" fill="none"/>
@@ -435,8 +453,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
           <circle cx="100" cy="100" r="7" fill="var(--text)"/>
         </svg>
         <div class="gauge-readout">
-          <span>Свободно бокс&nbsp;<b>2</b> из 5</span>
-          <span>Загрузка&nbsp;<b>68%</b></span>
+          <span data-i18n-html="gauge.free">Вільно бокс <b>2</b> з 5</span>
+          <span data-i18n-html="gauge.load">Завантаження <b>68%</b></span>
         </div>
       </div>
     </div>
@@ -449,47 +467,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <section id="services">
   <div class="wrap">
     <div class="section-head">
-      <h2>Что мы делаем</h2>
-      <p>Шесть направлений сервиса — от компьютерной диагностики до кузовного ремонта. Цена «от» фиксируется после диагностики.</p>
+      <h2 data-i18n="services.h">Що ми робимо</h2>
+      <p data-i18n="services.sub">Шість напрямків сервісу — від комп'ютерної діагностики до кузовного ремонту. Ціна «від» фіксується після діагностики.</p>
     </div>
-    <div class="services-grid">
-      <div class="svc-card">
-        <div class="svc-icon"><svg class="i"><use href="#ic-gauge"/></svg></div>
-        <h3>Диагностика</h3>
-        <p>Компьютерная диагностика двигателя, электроники и ошибок ЭБУ на актуальном оборудовании.</p>
-        <div class="svc-price">от <b>350&nbsp;₴</b></div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-icon"><svg class="i"><use href="#ic-drop"/></svg></div>
-        <h3>ТО и замена масла</h3>
-        <p>Плановое техобслуживание, замена масла, фильтров и расходников по регламенту.</p>
-        <div class="svc-price">от <b>900&nbsp;₴</b></div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-icon"><svg class="i"><use href="#ic-tire"/></svg></div>
-        <h3>Шиномонтаж</h3>
-        <p>Сезонная переобувка, балансировка и хранение резины на складе сервиса.</p>
-        <div class="svc-price">от <b>600&nbsp;₴</b></div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-icon"><svg class="i"><use href="#ic-wrench"/></svg></div>
-        <h3>Ремонт ходовой</h3>
-        <p>Подвеска, тормозная система, рулевое управление — от диагностики стука до замены узлов.</p>
-        <div class="svc-price">от <b>1&nbsp;200&nbsp;₴</b></div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-icon"><svg class="i"><use href="#ic-bolt"/></svg></div>
-        <h3>Автоэлектрика</h3>
-        <p>Проводка, генератор, стартер, аккумулятор и диагностика бортовой сети.</p>
-        <div class="svc-price">от <b>500&nbsp;₴</b></div>
-      </div>
-      <div class="svc-card">
-        <div class="svc-icon"><svg class="i"><use href="#ic-spray"/></svg></div>
-        <h3>Кузовные работы</h3>
-        <p>Рихтовка, локальная и полная покраска, полировка и защита кузова.</p>
-        <div class="svc-price">от <b>2&nbsp;000&nbsp;₴</b></div>
-      </div>
-    </div>
+    <div class="services-grid" id="servicesGrid"></div>
   </div>
 </section>
 
@@ -497,35 +478,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <section id="promo" class="bg-alt">
   <div class="wrap">
     <div class="section-head">
-      <h2>Акции и новости</h2>
-      <p>Следим за ценами и оборудованием, чтобы вам не пришлось. Актуальные предложения — здесь.</p>
+      <h2 data-i18n="promo.h">Акції та новини</h2>
+      <p data-i18n="promo.sub">Стежимо за цінами й обладнанням, щоб вам не довелося. Актуальні пропозиції — тут.</p>
     </div>
-    <div class="promo-grid">
-      <div class="promo-card">
-        <span class="tag tag-promo">Акция</span>
-        <h3>Замена масла −20%</h3>
-        <p>При комплексной замене масла и фильтра скидка на работу и расходники.</p>
-        <div class="promo-foot">Действует до 31.07.2026</div>
-      </div>
-      <div class="promo-card">
-        <span class="tag tag-promo">Акция</span>
-        <h3>Диагностика в подарок</h3>
-        <p>Бесплатная компьютерная диагностика при заказе ремонта от 2 000 ₴.</p>
-        <div class="promo-foot">Постоянное предложение</div>
-      </div>
-      <div class="promo-card">
-        <span class="tag tag-new">Новинка</span>
-        <h3>3D стенд развал-схождения</h3>
-        <p>Установили новый стенд — точность настройки геометрии подвески выросла.</p>
-        <div class="promo-foot">С 1 июля 2026</div>
-      </div>
-      <div class="promo-card">
-        <span class="tag tag-new">Новинка</span>
-        <h3>Принимаем электромобили</h3>
-        <p>Добавили диагностику высоковольтных систем и тормозов для EV.</p>
-        <div class="promo-foot">С 1 июля 2026</div>
-      </div>
-    </div>
+    <div class="promo-grid" id="promoGrid"></div>
   </div>
 </section>
 
@@ -533,23 +489,15 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <section id="schedule">
   <div class="wrap">
     <div class="section-head">
-      <h2>График работы</h2>
-      <p>Актуальный режим работы сервиса и что взять с собой на визит.</p>
+      <h2 data-i18n="schedule.h">Графік роботи</h2>
+      <p data-i18n="schedule.sub">Актуальний режим роботи сервісу і що взяти з собою на візит.</p>
     </div>
     <div class="sched-wrap">
-      <div class="sched-table" id="schedTable">
-        <div class="sched-row" data-day="1"><span>Понедельник</span><span>09:00–19:00</span></div>
-        <div class="sched-row" data-day="2"><span>Вторник</span><span>09:00–19:00</span></div>
-        <div class="sched-row" data-day="3"><span>Среда</span><span>09:00–19:00</span></div>
-        <div class="sched-row" data-day="4"><span>Четверг</span><span>09:00–19:00</span></div>
-        <div class="sched-row" data-day="5"><span>Пятница</span><span>09:00–19:00</span></div>
-        <div class="sched-row" data-day="6"><span>Суббота</span><span>09:00–15:00</span></div>
-        <div class="sched-row" data-day="0"><span>Воскресенье</span><span>выходной</span></div>
-      </div>
+      <div class="sched-table" id="schedTable"></div>
       <div class="info-box">
-        <div class="info-line"><svg class="i"><use href="#ic-clock"/></svg><div><b>Приём последнего авто</b><span>за час до закрытия — на диагностику успеваем без спешки</span></div></div>
-        <div class="info-line"><svg class="i"><use href="#ic-car"/></svg><div><b>Что взять на визит</b><span>техпаспорт, при гарантии — сервисную книжку</span></div></div>
-        <div class="info-line"><svg class="i"><use href="#ic-pin"/></svg><div><b>Где искать</b><span>заезд со двора, парковка для клиентов у ворот бокса №7</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-clock"/></svg><div><b data-i18n="schedule.info1t">Прийом останнього авто</b><span data-i18n="schedule.info1d">за годину до закриття — на діагностику встигаємо без поспіху</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-car"/></svg><div><b data-i18n="schedule.info2t">Що взяти на візит</b><span data-i18n="schedule.info2d">техпаспорт, за гарантії — сервісну книжку</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-pin"/></svg><div><b data-i18n="schedule.info3t">Де шукати</b><span data-i18n="schedule.info3d">заїзд з двору, парковка для клієнтів біля воріт боксу №7</span></div></div>
       </div>
     </div>
   </div>
@@ -561,20 +509,20 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <section id="booking" class="bg-alt">
   <div class="wrap">
     <div class="section-head">
-      <h2>Запись на сервис</h2>
-      <p>Три шага: услуга → дата и время → контакты. Слоты обновляются в реальном времени.</p>
+      <h2 data-i18n="booking.h">Запис на сервіс</h2>
+      <p data-i18n="booking.sub">Три кроки: послуга → дата і час → контакти. Слоти оновлюються в реальному часі.</p>
     </div>
 
     <div class="book-shell">
       <div class="stepper">
         <div class="step active" data-step="1">
-          <div class="step-dot">1</div><div class="step-label">Услуга</div><div class="step-line"></div>
+          <div class="step-dot">1</div><div class="step-label" data-i18n="booking.step1">Послуга</div><div class="step-line"></div>
         </div>
         <div class="step" data-step="2">
-          <div class="step-dot">2</div><div class="step-label">Дата и время</div><div class="step-line"></div>
+          <div class="step-dot">2</div><div class="step-label" data-i18n="booking.step2">Дата і час</div><div class="step-line"></div>
         </div>
         <div class="step" data-step="3">
-          <div class="step-dot">3</div><div class="step-label">Контакты</div><div class="step-line"></div>
+          <div class="step-dot">3</div><div class="step-label" data-i18n="booking.step3">Контакти</div><div class="step-line"></div>
         </div>
       </div>
 
@@ -583,7 +531,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
         <div class="pick-grid" id="serviceGrid"></div>
         <div class="book-nav">
           <span></span>
-          <button class="btn btn-primary" id="toStep2" disabled>Далее</button>
+          <button class="btn btn-primary" id="toStep2" disabled data-i18n="booking.next">Далі</button>
         </div>
       </div>
 
@@ -592,24 +540,24 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
         <div class="date-row" id="dateRow"></div>
         <div class="slot-grid" id="slotGrid"></div>
         <div class="book-nav">
-          <button class="btn btn-ghost" data-back="1">Назад</button>
-          <button class="btn btn-primary" id="toStep3" disabled>Далее</button>
+          <button class="btn btn-ghost" data-back="1" data-i18n="booking.back">Назад</button>
+          <button class="btn btn-primary" id="toStep3" disabled data-i18n="booking.next">Далі</button>
         </div>
       </div>
 
       <!-- STEP 3 -->
       <div class="book-panel" data-panel="3">
         <div class="form-grid">
-          <div class="field"><label for="fName">Имя</label><input id="fName" type="text" placeholder="Как к вам обращаться" required></div>
-          <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" placeholder="+380 __ ___-__-__" required></div>
-          <div class="field"><label for="fCar">Марка и модель авто</label><input id="fCar" type="text" placeholder="Например, Volkswagen Golf" required></div>
-          <div class="field"><label for="fYear">Год выпуска</label><input id="fYear" type="text" placeholder="Например, 2016"></div>
-          <div class="field full"><label for="fComment">Комментарий (необязательно)</label><textarea id="fComment" placeholder="Опишите проблему или пожелания"></textarea></div>
+          <div class="field"><label for="fName" data-i18n="booking.fName">Ім'я</label><input id="fName" type="text" data-i18n-ph="booking.fNameP" placeholder="Як до вас звертатися" required></div>
+          <div class="field"><label for="fPhone" data-i18n="booking.fPhone">Телефон</label><input id="fPhone" type="tel" placeholder="+380 __ ___-__-__" required></div>
+          <div class="field"><label for="fCar" data-i18n="booking.fCar">Марка і модель авто</label><input id="fCar" type="text" data-i18n-ph="booking.fCarP" placeholder="Наприклад, Volkswagen Golf" required></div>
+          <div class="field"><label for="fYear" data-i18n="booking.fYear">Рік випуску</label><input id="fYear" type="text" data-i18n-ph="booking.fYearP" placeholder="Наприклад, 2016"></div>
+          <div class="field full"><label for="fComment" data-i18n="booking.fComment">Коментар (необов'язково)</label><textarea id="fComment" data-i18n-ph="booking.fCommentP" placeholder="Опишіть проблему або побажання"></textarea></div>
         </div>
         <div class="selection-summary" id="selSummary"></div>
         <div class="book-nav">
-          <button class="btn btn-ghost" data-back="2">Назад</button>
-          <button class="btn btn-primary" id="submitBooking" disabled>Подтвердить запись</button>
+          <button class="btn btn-ghost" data-back="2" data-i18n="booking.back">Назад</button>
+          <button class="btn btn-primary" id="submitBooking" disabled data-i18n="booking.submit">Підтвердити запис</button>
         </div>
       </div>
 
@@ -617,12 +565,12 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
       <div class="book-panel" data-panel="4">
         <div class="ticket">
           <div class="ticket-icon"><svg class="i"><use href="#ic-check"/></svg></div>
-          <h3 style="margin-bottom:4px;">Запись подтверждена</h3>
-          <p>Номер вашей записи — сохраните его, он понадобится при визите</p>
+          <h3 style="margin-bottom:4px;" data-i18n="booking.confirmedH">Запис підтверджено</h3>
+          <p data-i18n="booking.confirmedP">Номер вашого запису — збережіть його, він знадобиться під час візиту</p>
           <div class="ticket-code mono" id="ticketCode">AC7-000000-0000</div>
           <div class="ticket-details" id="ticketDetails"></div>
           <p id="syncStatus" class="mono" style="font-size:.78rem;color:var(--text-faint);margin-bottom:22px;"></p>
-          <button class="btn btn-ghost" id="newBooking">Создать новую запись</button>
+          <button class="btn btn-ghost" id="newBooking" data-i18n="booking.newBooking">Створити новий запис</button>
         </div>
       </div>
     </div>
@@ -633,20 +581,20 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <section id="contacts">
   <div class="wrap">
     <div class="section-head">
-      <h2>Контакты</h2>
-      <p>Заезжайте, звоните или пишите — ответим в рабочее время.</p>
+      <h2 data-i18n="contacts.h">Контакти</h2>
+      <p data-i18n="contacts.sub">Заїжджайте, телефонуйте або пишіть — відповімо в робочий час.</p>
     </div>
     <div class="contact-grid">
       <div class="info-box">
-        <div class="info-line"><svg class="i"><use href="#ic-pin"/></svg><div><b>Адрес</b><span>г. Киев, ул. Промышленная, 12</span></div></div>
-        <div class="info-line"><svg class="i"><use href="#ic-phone"/></svg><div><b>Телефон</b><span>+380 44 123-45-67</span></div></div>
-        <div class="info-line"><svg class="i"><use href="#ic-mail"/></svg><div><b>Почта</b><span>info@avtotsekh7.ua</span></div></div>
-        <div class="info-line"><svg class="i"><use href="#ic-clock"/></svg><div><b>Сегодня</b><span id="contactsToday">—</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-pin"/></svg><div><b data-i18n="contacts.addrT">Адреса</b><span data-i18n="contacts.addrD">м. Київ, вул. Промислова, 12</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-phone"/></svg><div><b data-i18n="contacts.phoneT">Телефон</b><span>+380 44 123-45-67</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-mail"/></svg><div><b data-i18n="contacts.mailT">Пошта</b><span>info@avtotsekh7.ua</span></div></div>
+        <div class="info-line"><svg class="i"><use href="#ic-clock"/></svg><div><b data-i18n="contacts.todayT">Сьогодні</b><span id="contactsToday">—</span></div></div>
       </div>
       <div class="map-box">
         <svg class="i"><use href="#ic-pin"/></svg>
-        <b>ул. Промышленная, 12</b>
-        <span style="font-size:.8rem;">карта подключается интеграцией</span>
+        <b data-i18n="contacts.mapAddr">вул. Промислова, 12</b>
+        <span style="font-size:.8rem;" data-i18n="contacts.mapNote">карта підключається інтеграцією</span>
       </div>
     </div>
   </div>
@@ -657,16 +605,16 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
     <div class="foot-grid">
       <div class="foot-brand"><svg class="i"><use href="#ic-wrench"/></svg>АВТОЦЕХ №7</div>
       <ul class="foot-links">
-        <li><a href="#services">Услуги</a></li>
-        <li><a href="#promo">Акции</a></li>
-        <li><a href="#schedule">График</a></li>
-        <li><a href="#booking">Запись</a></li>
-        <li><a href="#contacts">Контакты</a></li>
+        <li><a href="#services" data-i18n="nav.services">Послуги</a></li>
+        <li><a href="#promo" data-i18n="nav.promo">Акції</a></li>
+        <li><a href="#schedule" data-i18n="nav.schedule">Графік</a></li>
+        <li><a href="#booking" data-i18n="nav.booking">Запис</a></li>
+        <li><a href="#contacts" data-i18n="nav.contacts">Контакти</a></li>
       </ul>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 АВТОЦЕХ №7. Демонстрационный сайт.</span>
-      <span>Бокс №7, г. Киев</span>
+      <span data-i18n="footer.copy">© 2026 АВТОЦЕХ №7. Демонстраційний сайт.</span>
+      <span data-i18n="footer.bay">Бокс №7, м. Київ</span>
     </div>
   </div>
 </footer>
@@ -674,11 +622,10 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 <script>
 (function(){
   /* ==========================================================
-     ПОДКЛЮЧЕНИЕ К GOOGLE ТАБЛИЦЕ
-     Вставьте сюда URL вашего Google Apps Script веб-приложения
-     (инструкция — в сопроводительном сообщении).
-     Пока строка пустая — заявки сохраняются только в этой
-     вкладке браузера и никуда не отправляются.
+     ПІДКЛЮЧЕННЯ ДО GOOGLE ТАБЛИЦІ
+     Вставте сюди URL вашого Google Apps Script веб-застосунку.
+     Поки рядок порожній — заявки зберігаються лише в цій
+     вкладці браузера.
   ========================================================== */
   var GOOGLE_SCRIPT_URL = '';
 
@@ -686,11 +633,145 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
     if(!GOOGLE_SCRIPT_URL) return Promise.resolve({ok:false,reason:'not-configured'});
     return fetch(GOOGLE_SCRIPT_URL,{
       method:'POST',
-      // text/plain избегает preflight-запроса, Apps Script разбирает JSON вручную
       headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify(payload)
     }).then(function(){return {ok:true};})
       .catch(function(err){console.error('Sheet sync error:',err);return {ok:false,reason:'network'};});
+  }
+
+  /* ================= I18N ================= */
+  var I18N = {
+    uk:{
+      'meta.title':'АВТОЦЕХ №7 — СТО повного циклу',
+      'nav.services':'Послуги','nav.promo':'Акції','nav.schedule':'Графік','nav.booking':'Запис','nav.contacts':'Контакти','nav.cta':'Записатися',
+      'hero.eyebrow':"СТО повного циклу · бокс №7",
+      'hero.h1':"Ремонтуємо чесно.<br>Діагностуємо <span>точно</span>.",
+      'hero.lead':"Комп'ютерна діагностика, планове ТО, ходова, електрика та кузовний ремонт — з прозорим кошторисом до початку робіт і онлайн-записом на зручний час.",
+      'hero.cta1':'Записатися на сервіс','hero.cta2':'Усі послуги',
+      'hero.stat1n':'14 років','hero.stat1l':'на ринку',
+      'hero.stat2n':'6 200+','hero.stat2l':'авто обслуговано',
+      'hero.stat3n':'90 хв','hero.stat3l':'середня діагностика',
+      'hero.stat4n':'12 міс','hero.stat4l':'гарантія на роботи',
+      'gauge.cap':'Завантаження сервісу сьогодні',
+      'gauge.free':'Вільно бокс <b>2</b> з 5','gauge.load':'Завантаження <b>68%</b>',
+      'services.h':'Що ми робимо',
+      'services.sub':"Шість напрямків сервісу — від комп'ютерної діагностики до кузовного ремонту. Ціна «від» фіксується після діагностики.",
+      'promo.h':'Акції та новини','promo.sub':'Стежимо за цінами й обладнанням, щоб вам не довелося. Актуальні пропозиції — тут.',
+      'schedule.h':'Графік роботи','schedule.sub':'Актуальний режим роботи сервісу і що взяти з собою на візит.',
+      'schedule.info1t':'Прийом останнього авто','schedule.info1d':'за годину до закриття — на діагностику встигаємо без поспіху',
+      'schedule.info2t':'Що взяти на візит','schedule.info2d':'техпаспорт, за гарантії — сервісну книжку',
+      'schedule.info3t':'Де шукати','schedule.info3d':'заїзд з двору, парковка для клієнтів біля воріт боксу №7',
+      'booking.h':'Запис на сервіс','booking.sub':'Три кроки: послуга → дата і час → контакти. Слоти оновлюються в реальному часі.',
+      'booking.step1':'Послуга','booking.step2':'Дата і час','booking.step3':'Контакти',
+      'booking.next':'Далі','booking.back':'Назад','booking.submit':'Підтвердити запис',
+      'booking.fName':"Ім'я",'booking.fNameP':'Як до вас звертатися',
+      'booking.fPhone':'Телефон',
+      'booking.fCar':'Марка і модель авто','booking.fCarP':'Наприклад, Volkswagen Golf',
+      'booking.fYear':'Рік випуску','booking.fYearP':'Наприклад, 2016',
+      'booking.fComment':"Коментар (необов'язково)",'booking.fCommentP':'Опишіть проблему або побажання',
+      'booking.confirmedH':'Запис підтверджено','booking.confirmedP':'Номер вашого запису — збережіть його, він знадобиться під час візиту',
+      'booking.newBooking':'Створити новий запис',
+      'booking.summary':'Послуга: <b>{s}</b> · Дата: <b>{d}</b> · Час: <b>{t}</b>',
+      'booking.sending':'Відправка в таблицю…',
+      'booking.sentOk':'Заявка збережена в таблиці сервісу.',
+      'booking.sentLocal':'Заявку сформовано локально (таблиця поки не підключена).',
+      'ticket.service':'Послуга','ticket.date':'Дата','ticket.time':'Час','ticket.client':'Клієнт','ticket.phone':'Телефон','ticket.car':'Авто',
+      'contacts.h':'Контакти','contacts.sub':'Заїжджайте, телефонуйте або пишіть — відповімо в робочий час.',
+      'contacts.addrT':'Адреса','contacts.addrD':'м. Київ, вул. Промислова, 12',
+      'contacts.phoneT':'Телефон','contacts.mailT':'Пошта','contacts.todayT':'Сьогодні',
+      'contacts.mapAddr':'вул. Промислова, 12','contacts.mapNote':'карта підключається інтеграцією',
+      'footer.copy':'© 2026 АВТОЦЕХ №7. Демонстраційний сайт.','footer.bay':'Бокс №7, м. Київ',
+      'status.openUntil':'Відкрито до {h}:00','status.opensAt':'Відкриється о {h}:00','status.closed':'Зачинено','status.dayOff':'Сьогодні вихідний',
+      days:['Неділя','Понеділок','Вівторок','Середа','Четвер',"П'ятниця",'Субота'],
+      dow:['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],
+      months:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'],
+      dayOff:'вихідний',
+      slot:{free:'вільно',busy:'зайнято',selected:'обрано'},
+      services:[
+        {name:'Діагностика',desc:"Комп'ютерна діагностика двигуна, електроніки та помилок ЕБУ на актуальному обладнанні.",price:'від 350 ₴',dur:'~60 хв'},
+        {name:'ТО та заміна оливи',desc:'Планове технічне обслуговування, заміна оливи, фільтрів та витратних матеріалів за регламентом.',price:'від 900 ₴',dur:'~45 хв'},
+        {name:'Шиномонтаж',desc:'Сезонне переювання, балансування та зберігання гуми на складі сервісу.',price:'від 600 ₴',dur:'~40 хв'},
+        {name:'Ремонт ходової',desc:'Підвіска, гальмівна система, кермове керування — від діагностики стуку до заміни вузлів.',price:'від 1 200 ₴',dur:'~2-4 год'},
+        {name:'Автоелектрика',desc:'Проводка, генератор, стартер, акумулятор і діагностика бортової мережі.',price:'від 500 ₴',dur:'~1-2 год'},
+        {name:'Кузовні роботи',desc:'Рихтування, локальне та повне фарбування, полірування і захист кузова.',price:'від 2 000 ₴',dur:'за оцінкою'}
+      ],
+      promos:[
+        {tag:'promo',title:'Заміна оливи −20%',desc:'При комплексній заміні оливи та фільтра знижка на роботу і витратні матеріали.',foot:'Діє до 31.07.2026'},
+        {tag:'promo',title:'Діагностика в подарунок',desc:'Безкоштовна комп\u2019ютерна діагностика при замовленні ремонту від 2 000 ₴.',foot:'Постійна пропозиція'},
+        {tag:'new',title:'3D стенд розвал-сходження',desc:'Встановили новий стенд — точність налаштування геометрії підвіски зросла.',foot:'З 1 липня 2026'},
+        {tag:'new',title:'Приймаємо електромобілі',desc:'Додали діагностику високовольтних систем і гальм для EV.',foot:'З 1 липня 2026'}
+      ],
+      tagLabel:{promo:'Акція',new:'Новинка'}
+    },
+    en:{
+      'meta.title':'AVTOTSEKH №7 — Full-Cycle Car Service',
+      'nav.services':'Services','nav.promo':'Promotions','nav.schedule':'Schedule','nav.booking':'Booking','nav.contacts':'Contacts','nav.cta':'Book now',
+      'hero.eyebrow':'Full-cycle car service · bay No.7',
+      'hero.h1':'Honest repairs.<br>Precise <span>diagnostics</span>.',
+      'hero.lead':'Computer diagnostics, scheduled maintenance, suspension, electrics and bodywork — with a transparent estimate before work starts and online booking at a convenient time.',
+      'hero.cta1':'Book a service','hero.cta2':'All services',
+      'hero.stat1n':'14 years','hero.stat1l':'in business',
+      'hero.stat2n':'6,200+','hero.stat2l':'cars serviced',
+      'hero.stat3n':'90 min','hero.stat3l':'avg. diagnostics',
+      'hero.stat4n':'12 months','hero.stat4l':'warranty on work',
+      'gauge.cap':"Today's service load",
+      'gauge.free':'Free bay <b>2</b> of 5','gauge.load':'Load <b>68%</b>',
+      'services.h':'What we do',
+      'services.sub':'Six service areas — from computer diagnostics to bodywork. The "from" price is confirmed after diagnostics.',
+      'promo.h':'Promotions & news','promo.sub':"We keep an eye on prices and equipment so you don't have to. Current offers below.",
+      'schedule.h':'Working hours','schedule.sub':"Current service hours and what to bring for your visit.",
+      'schedule.info1t':'Last car accepted','schedule.info1d':'one hour before closing — enough time for an unhurried diagnostic',
+      'schedule.info2t':'What to bring','schedule.info2d':'vehicle registration; service book if under warranty',
+      'schedule.info3t':'Where to find us','schedule.info3d':'entrance from the courtyard, customer parking by bay No.7 gate',
+      'booking.h':'Book a service','booking.sub':'Three steps: service → date & time → contacts. Slots update in real time.',
+      'booking.step1':'Service','booking.step2':'Date & time','booking.step3':'Contacts',
+      'booking.next':'Next','booking.back':'Back','booking.submit':'Confirm booking',
+      'booking.fName':'Name','booking.fNameP':'How should we address you',
+      'booking.fPhone':'Phone',
+      'booking.fCar':'Car make & model','booking.fCarP':'e.g., Volkswagen Golf',
+      'booking.fYear':'Year','booking.fYearP':'e.g., 2016',
+      'booking.fComment':'Comment (optional)','booking.fCommentP':'Describe the issue or your preferences',
+      'booking.confirmedH':'Booking confirmed','booking.confirmedP':"Your booking number — save it, you'll need it during your visit",
+      'booking.newBooking':'Create a new booking',
+      'booking.summary':'Service: <b>{s}</b> · Date: <b>{d}</b> · Time: <b>{t}</b>',
+      'booking.sending':'Sending to the spreadsheet…',
+      'booking.sentOk':'Booking saved to the service spreadsheet.',
+      'booking.sentLocal':'Booking created locally (spreadsheet not connected yet).',
+      'ticket.service':'Service','ticket.date':'Date','ticket.time':'Time','ticket.client':'Client','ticket.phone':'Phone','ticket.car':'Car',
+      'contacts.h':'Contacts','contacts.sub':"Drop by, call, or write — we'll reply during business hours.",
+      'contacts.addrT':'Address','contacts.addrD':'Kyiv, Promyslova St., 12',
+      'contacts.phoneT':'Phone','contacts.mailT':'Email','contacts.todayT':'Today',
+      'contacts.mapAddr':'Promyslova St., 12','contacts.mapNote':'map connects via integration',
+      'footer.copy':'© 2026 AVTOTSEKH №7. Demo website.','footer.bay':'Bay No.7, Kyiv',
+      'status.openUntil':'Open until {h}:00','status.opensAt':'Opens at {h}:00','status.closed':'Closed','status.dayOff':'Closed today',
+      days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+      dow:['Su','Mo','Tu','We','Th','Fr','Sa'],
+      months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      dayOff:'day off',
+      slot:{free:'free',busy:'booked',selected:'selected'},
+      services:[
+        {name:'Diagnostics',desc:'Computer diagnostics of the engine, electronics and ECU error codes on up-to-date equipment.',price:'from ₴350',dur:'~60 min'},
+        {name:'Maintenance & oil change',desc:'Scheduled maintenance, oil and filter replacement and consumables per manufacturer schedule.',price:'from ₴900',dur:'~45 min'},
+        {name:'Tire service',desc:'Seasonal tire changeover, balancing and tire storage at our warehouse.',price:'from ₴600',dur:'~40 min'},
+        {name:'Suspension & chassis repair',desc:'Suspension, brakes, steering — from diagnosing a knock to replacing components.',price:'from ₴1,200',dur:'~2-4 h'},
+        {name:'Auto electrics',desc:'Wiring, alternator, starter, battery and on-board network diagnostics.',price:'from ₴500',dur:'~1-2 h'},
+        {name:'Bodywork',desc:'Panel beating, spot or full repaint, polishing and body protection.',price:'from ₴2,000',dur:'by estimate'}
+      ],
+      promos:[
+        {tag:'promo',title:'20% off oil change',desc:'Get a discount on labor and consumables with a full oil and filter change.',foot:'Valid until Jul 31, 2026'},
+        {tag:'promo',title:'Free diagnostics',desc:'Free computer diagnostics when you order repairs from ₴2,000.',foot:'Ongoing offer'},
+        {tag:'new',title:'New 3D wheel alignment rig',desc:'We installed a new alignment rig — suspension geometry setup is now even more precise.',foot:'Since July 1, 2026'},
+        {tag:'new',title:'Now servicing EVs',desc:'Added diagnostics for high-voltage systems and brakes on electric vehicles.',foot:'Since July 1, 2026'}
+      ],
+      tagLabel:{promo:'Promo',new:'New'}
+    }
+  };
+  var lang = 'uk';
+  function t(key){ return I18N[lang][key] || I18N.uk[key] || key; }
+  function fmt(key,map){
+    var s=t(key);
+    for(var k in map){ s=s.replace('{'+k+'}',map[k]); }
+    return s;
   }
 
   /* ---------- mobile drawer ---------- */
@@ -703,7 +784,6 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
 
   /* ---------- open/closed status + schedule highlight ---------- */
   var HOURS={1:[9,19],2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[9,15],0:null};
-  var DAY_NAMES=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
   function updateStatus(){
     var now=new Date(), day=now.getDay(), h=now.getHours()+now.getMinutes()/60;
     var range=HOURS[day];
@@ -711,32 +791,65 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
     var pill=document.getElementById('statusPill'), text=document.getElementById('statusText');
     pill.classList.toggle('open',open);
     pill.classList.toggle('closed',!open);
-    if(open){
-      text.textContent='Открыто до '+range[1]+':00';
-    } else if(range){
-      text.textContent = h<range[0] ? ('Откроется в '+range[0]+':00') : 'Закрыто';
-    } else {
-      text.textContent='Сегодня выходной';
-    }
-    document.getElementById('contactsToday').textContent = DAY_NAMES[day] + (range ? (', '+range[0]+':00–'+range[1]+':00') : ', выходной');
+    if(open){ text.textContent=fmt('status.openUntil',{h:range[1]}); }
+    else if(range){ text.textContent = h<range[0] ? fmt('status.opensAt',{h:range[0]}) : t('status.closed'); }
+    else { text.textContent=t('status.dayOff'); }
+    var dayName=t('days')[day], hoursStr = range ? (pad(range[0])+':00–'+pad(range[1])+':00') : t('dayOff');
+    document.getElementById('contactsToday').textContent = dayName+', '+hoursStr;
     document.querySelectorAll('.sched-row').forEach(function(row){
       row.classList.toggle('today', parseInt(row.dataset.day,10)===day);
     });
   }
-  updateStatus();
+  function pad(n){return (n<10?'0':'')+n;}
+
+  /* ---------- schedule table render ---------- */
+  var SCHED_ORDER=[1,2,3,4,5,6,0];
+  function renderSchedule(){
+    var box=document.getElementById('schedTable');
+    box.innerHTML='';
+    SCHED_ORDER.forEach(function(d){
+      var range=HOURS[d];
+      var row=document.createElement('div');
+      row.className='sched-row'; row.dataset.day=d;
+      row.innerHTML='<span>'+t('days')[d]+'</span><span>'+(range?(pad(range[0])+':00–'+pad(range[1])+':00'):t('dayOff'))+'</span>';
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- services & promo render ---------- */
+  function renderServices(){
+    var grid=document.getElementById('servicesGrid');
+    var icons=['ic-gauge','ic-drop','ic-tire','ic-wrench','ic-bolt','ic-spray'];
+    grid.innerHTML='';
+    t('services').forEach(function(s,i){
+      var card=document.createElement('div');
+      card.className='svc-card';
+      card.innerHTML=
+        '<div class="svc-icon"><svg class="i"><use href="#'+icons[i]+'"/></svg></div>'+
+        '<h3>'+s.name+'</h3><p>'+s.desc+'</p>'+
+        '<div class="svc-price"><b>'+s.price+'</b> · '+s.dur+'</div>';
+      grid.appendChild(card);
+    });
+  }
+  function renderPromo(){
+    var grid=document.getElementById('promoGrid');
+    grid.innerHTML='';
+    t('promos').forEach(function(p){
+      var card=document.createElement('div');
+      card.className='promo-card';
+      var tagClass = p.tag==='promo' ? 'tag-promo' : 'tag-new';
+      card.innerHTML=
+        '<span class="tag '+tagClass+'">'+t('tagLabel')[p.tag]+'</span>'+
+        '<h3>'+p.title+'</h3><p>'+p.desc+'</p>'+
+        '<div class="promo-foot">'+p.foot+'</div>';
+      grid.appendChild(card);
+    });
+  }
 
   /* ---------- booking data ---------- */
-  var SERVICES=[
-    {id:'diag',name:'Диагностика',price:'от 350 ₴',dur:'~60 мин'},
-    {id:'oil',name:'ТО и замена масла',price:'от 900 ₴',dur:'~45 мин'},
-    {id:'tires',name:'Шиномонтаж',price:'от 600 ₴',dur:'~40 мин'},
-    {id:'chassis',name:'Ремонт ходовой',price:'от 1200 ₴',dur:'~2-4 ч'},
-    {id:'electric',name:'Автоэлектрика',price:'от 500 ₴',dur:'~1-2 ч'},
-    {id:'body',name:'Кузовные работы',price:'от 2000 ₴',dur:'по оценке'}
-  ];
-
-  var state={service:null,dateIndex:0,dateLabel:null,time:null};
-  var busyMap={}; // dateISO -> Set of busy times, filled deterministically + mutated on booking
+  var state={serviceIdx:null,dateIndex:0,dateLabel:null,time:null};
+  var busyMap={};
+  var ICONS_SVC=['ic-gauge','ic-drop','ic-tire','ic-wrench','ic-bolt','ic-spray'];
 
   function seedRandom(str){
     var h=0;
@@ -747,70 +860,74 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
   function getBusyForDate(iso){
     if(!busyMap[iso]){
       var rnd=seedRandom(iso), set=new Set();
-      TIMES.forEach(function(t){ if(rnd()<0.38) set.add(t); });
+      TIMES.forEach(function(tm){ if(rnd()<0.38) set.add(tm); });
       busyMap[iso]=set;
     }
     return busyMap[iso];
   }
 
-  /* ---------- render service picker ---------- */
   var serviceGrid=document.getElementById('serviceGrid');
-  SERVICES.forEach(function(s){
-    var card=document.createElement('button');
-    card.className='pick-card';
-    card.type='button';
-    card.innerHTML='<b>'+s.name+'</b><span>'+s.price+' · '+s.dur+'</span>';
-    card.addEventListener('click',function(){
-      serviceGrid.querySelectorAll('.pick-card').forEach(function(c){c.classList.remove('selected');});
-      card.classList.add('selected');
-      state.service=s;
-      document.getElementById('toStep2').disabled=false;
+  function renderServicePicker(){
+    serviceGrid.innerHTML='';
+    t('services').forEach(function(s,idx){
+      var card=document.createElement('button');
+      card.type='button';
+      card.className='pick-card'+(state.serviceIdx===idx?' selected':'');
+      card.innerHTML='<b>'+s.name+'</b><span>'+s.price+' · '+s.dur+'</span>';
+      card.addEventListener('click',function(){
+        serviceGrid.querySelectorAll('.pick-card').forEach(function(c){c.classList.remove('selected');});
+        card.classList.add('selected');
+        state.serviceIdx=idx;
+        document.getElementById('toStep2').disabled=false;
+      });
+      serviceGrid.appendChild(card);
     });
-    serviceGrid.appendChild(card);
-  });
-
-  /* ---------- render date chips ---------- */
-  var dateRow=document.getElementById('dateRow');
-  var DOW=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-  var dates=[];
-  for(var i=0;i<7;i++){
-    var d=new Date(); d.setDate(d.getDate()+i);
-    dates.push(d);
   }
-  dates.forEach(function(d,idx){
-    var iso=d.toISOString().slice(0,10);
-    var chip=document.createElement('button');
-    chip.className='date-chip'; chip.type='button';
-    chip.innerHTML='<b>'+d.getDate()+'</b><span>'+DOW[d.getDay()]+'</span>';
-    chip.addEventListener('click',function(){
-      dateRow.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('selected');});
-      chip.classList.add('selected');
-      state.dateIndex=idx;
-      state.dateLabel=d.getDate()+' '+['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'][d.getMonth()];
-      state.time=null;
-      document.getElementById('toStep3').disabled=true;
-      renderSlots(iso);
-    });
-    dateRow.appendChild(chip);
-    if(idx===0) chip.click();
-  });
 
-  /* ---------- render time slots ---------- */
+  var dateRow=document.getElementById('dateRow');
+  var dates=[];
+  for(var i=0;i<7;i++){ var d=new Date(); d.setDate(d.getDate()+i); dates.push(d); }
+  function renderDateRow(){
+    dateRow.innerHTML='';
+    dates.forEach(function(d,idx){
+      var iso=d.toISOString().slice(0,10);
+      var chip=document.createElement('button');
+      chip.type='button';
+      chip.className='date-chip'+(idx===state.dateIndex?' selected':'');
+      chip.innerHTML='<b>'+d.getDate()+'</b><span>'+t('dow')[d.getDay()]+'</span>';
+      chip.addEventListener('click',function(){
+        dateRow.querySelectorAll('.date-chip').forEach(function(c){c.classList.remove('selected');});
+        chip.classList.add('selected');
+        state.dateIndex=idx;
+        state.dateLabel=d.getDate()+' '+t('months')[d.getMonth()];
+        state.time=null;
+        document.getElementById('toStep3').disabled=true;
+        renderSlots(iso);
+      });
+      dateRow.appendChild(chip);
+      if(idx===state.dateIndex){
+        state.dateLabel=d.getDate()+' '+t('months')[d.getMonth()];
+      }
+    });
+  }
+
   var slotGrid=document.getElementById('slotGrid');
   function renderSlots(iso){
     slotGrid.innerHTML='';
     var busy=getBusyForDate(iso);
-    TIMES.forEach(function(t){
+    TIMES.forEach(function(tm){
       var slot=document.createElement('button');
       slot.type='button';
-      slot.className='slot'+(busy.has(t)?' busy':'');
-      slot.textContent=t;
-      if(!busy.has(t)){
+      var isBusy=busy.has(tm);
+      var isSelected = state.time===tm;
+      slot.className='slot'+(isBusy?' busy':'')+(isSelected?' selected':'');
+      var tag = isBusy ? t('slot').busy : (isSelected ? t('slot').selected : t('slot').free);
+      slot.innerHTML='<span class="slot-tag">'+tag+'</span>'+tm;
+      if(!isBusy){
         slot.addEventListener('click',function(){
-          slotGrid.querySelectorAll('.slot').forEach(function(s){s.classList.remove('selected');});
-          slot.classList.add('selected');
-          state.time=t;
+          state.time=tm;
           document.getElementById('toStep3').disabled=false;
+          renderSlots(iso);
         });
       }
       slotGrid.appendChild(slot);
@@ -839,7 +956,8 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
   function updateSummary(){
     var box=document.getElementById('selSummary');
     box.classList.add('show');
-    box.innerHTML='Услуга: <b>'+state.service.name+'</b> · Дата: <b>'+state.dateLabel+'</b> · Время: <b>'+state.time+'</b>';
+    var svc=t('services')[state.serviceIdx];
+    box.innerHTML=fmt('booking.summary',{s:svc.name,d:state.dateLabel,t:state.time});
   }
 
   /* ---------- contact form validation ---------- */
@@ -855,50 +973,88 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
   /* ---------- submit booking ---------- */
   submitBtn.addEventListener('click',function(){
     var iso=dates[state.dateIndex].toISOString().slice(0,10);
-    getBusyForDate(iso).add(state.time); // occupy this slot for the session
+    getBusyForDate(iso).add(state.time);
+    var svc=t('services')[state.serviceIdx];
     var code='AC7-'+iso.replace(/-/g,'').slice(2)+'-'+Math.random().toString(16).slice(2,6).toUpperCase();
     document.getElementById('ticketCode').textContent=code;
     document.getElementById('ticketDetails').innerHTML=
-      '<div><span>Услуга</span><span>'+state.service.name+'</span></div>'+
-      '<div><span>Дата</span><span>'+state.dateLabel+'</span></div>'+
-      '<div><span>Время</span><span>'+state.time+'</span></div>'+
-      '<div><span>Клиент</span><span>'+fName.value.trim()+'</span></div>'+
-      '<div><span>Телефон</span><span>'+fPhone.value.trim()+'</span></div>'+
-      '<div><span>Авто</span><span>'+fCar.value.trim()+'</span></div>';
+      '<div><span>'+t('ticket.service')+'</span><span>'+svc.name+'</span></div>'+
+      '<div><span>'+t('ticket.date')+'</span><span>'+state.dateLabel+'</span></div>'+
+      '<div><span>'+t('ticket.time')+'</span><span>'+state.time+'</span></div>'+
+      '<div><span>'+t('ticket.client')+'</span><span>'+fName.value.trim()+'</span></div>'+
+      '<div><span>'+t('ticket.phone')+'</span><span>'+fPhone.value.trim()+'</span></div>'+
+      '<div><span>'+t('ticket.car')+'</span><span>'+fCar.value.trim()+'</span></div>';
 
     var syncEl=document.getElementById('syncStatus');
-    syncEl.textContent='Отправка в таблицу…';
+    syncEl.textContent=t('booking.sending');
     sendToSheet({
-      code:code,
-      service:state.service.name,
-      date:state.dateLabel,
-      time:state.time,
-      name:fName.value.trim(),
-      phone:fPhone.value.trim(),
-      car:fCar.value.trim(),
+      code:code, service:svc.name, date:state.dateLabel, time:state.time,
+      name:fName.value.trim(), phone:fPhone.value.trim(), car:fCar.value.trim(),
       year:document.getElementById('fYear').value.trim(),
       comment:document.getElementById('fComment').value.trim(),
-      createdAt:new Date().toISOString()
+      lang:lang, createdAt:new Date().toISOString()
     }).then(function(res){
-      syncEl.textContent = res.ok
-        ? 'Заявка сохранена в таблице сервиса.'
-        : 'Заявка сформирована локально (таблица пока не подключена).';
+      syncEl.textContent = res.ok ? t('booking.sentOk') : t('booking.sentLocal');
     });
 
     goToStep(4);
   });
 
   document.getElementById('newBooking').addEventListener('click',function(){
-    state={service:null,dateIndex:0,dateLabel:null,time:null};
-    serviceGrid.querySelectorAll('.pick-card').forEach(function(c){c.classList.remove('selected');});
+    state={serviceIdx:null,dateIndex:0,dateLabel:null,time:null};
     document.getElementById('toStep2').disabled=true;
     document.getElementById('toStep3').disabled=true;
     submitBtn.disabled=true;
     fName.value=''; fPhone.value=''; fCar.value=''; document.getElementById('fYear').value=''; document.getElementById('fComment').value='';
     document.getElementById('selSummary').classList.remove('show');
+    renderServicePicker();
+    renderDateRow();
+    renderSlots(dates[0].toISOString().slice(0,10));
     goToStep(1);
-    dateRow.querySelector('.date-chip').click();
   });
+
+  /* ---------- apply language to static + dynamic content ---------- */
+  function applyStaticI18n(){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      el.innerHTML = t(el.getAttribute('data-i18n-html'));
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function(btn){
+      btn.classList.toggle('active', btn.dataset.lang===lang);
+    });
+  }
+
+  function applyLang(newLang){
+    lang=newLang;
+    applyStaticI18n();
+    renderSchedule();
+    renderServices();
+    renderPromo();
+    renderServicePicker();
+    renderDateRow();
+    renderSlots(dates[state.dateIndex].toISOString().slice(0,10));
+    if(document.getElementById('selSummary').classList.contains('show')) updateSummary();
+    updateStatus();
+  }
+
+  document.querySelectorAll('.lang-switch').forEach(function(sw){
+    sw.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        applyLang(btn.dataset.lang);
+        drawer.classList.remove('open');
+      });
+    });
+  });
+
+  /* ---------- init ---------- */
+  applyLang('uk');
+  setInterval(updateStatus, 60000);
 })();
 </script>
 </body>
