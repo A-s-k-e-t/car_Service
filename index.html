@@ -627,7 +627,7 @@ footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--i
      Поки рядок порожній — заявки зберігаються лише в цій
      вкладці браузера.
   ========================================================== */
-  var GOOGLE_SCRIPT_URL = '';
+var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlD6O6VgCZ27VFul-244Zp63c69RPuqyr61Lmg_VjtP8ZKpanf9pWrbVKC6hu09lc-/exec';
 
   function sendToSheet(payload){
     if(!GOOGLE_SCRIPT_URL) return Promise.resolve({ok:false,reason:'not-configured'});
